@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>할 일</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>할 일</h1>
+
+    <form id="add-form" class="add-form" autocomplete="off">
+      <input id="new-title" class="add-title" type="text" placeholder="할 일을 입력하세요" aria-label="새 할 일" autofocus>
+      <input id="new-due" class="add-due" type="date" aria-label="마감일 (선택)">
+      <button type="submit" class="add-button" aria-label="추가">+</button>
+    </form>
+
+    <p id="notice" class="notice" role="alert" hidden></p>
+
+    <nav id="tabs" class="tabs" aria-label="보기">
+      <button type="button" class="tab" data-view="all" aria-pressed="true">전체 <span class="count">0</span></button>
+      <button type="button" class="tab" data-view="today" aria-pressed="false">오늘 <span class="count">0</span></button>
+      <button type="button" class="tab" data-view="upcoming" aria-pressed="false">예정 <span class="count">0</span></button>
+      <button type="button" class="tab" data-view="done" aria-pressed="false">완료 <span class="count">0</span></button>
+    </nav>
+
+    <ul id="list" class="list" aria-live="off"></ul>
+    <p id="empty" class="empty" hidden>할 일이 없습니다</p>
+
+    <footer class="actions">
+      <button type="button" id="export">내보내기</button>
+      <button type="button" id="import">가져오기</button>
+      <input type="file" id="import-file" accept=".json,application/json" hidden>
+      <button type="button" id="clear-done">완료 항목 삭제</button>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden>
+    <span id="toast-text" class="toast-text"></span>
+    <button type="button" id="undo" class="toast-undo">실행 취소</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

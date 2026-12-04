@@ -1,0 +1,405 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f6f4;
+  --surface: #ffffff;
+  --text: #1f2328;
+  --muted: #5f6878;
+  --border: #d9dce1;
+  --accent: #2563c9;
+  --accent-text: #ffffff;
+  --danger: #c62828;
+  --hover: #f0f1f3;
+  --prio-high: #d32f2f;
+  --prio-low: #7a828e;
+  --toast-bg: #24292f;
+  --toast-text: #f3f4f6;
+  --toast-accent: #8ab4ff;
+}
+
+/* 다크 모드: 시스템 설정을 따른다 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181c;
+    --surface: #1f2227;
+    --text: #e6e8eb;
+    --muted: #9aa3af;
+    --border: #353a42;
+    --accent: #6ea8fe;
+    --accent-text: #0b1220;
+    --danger: #ff8a80;
+    --hover: #23272d;
+    --prio-high: #ff6b6b;
+    --prio-low: #7d8590;
+    --toast-bg: #e6e8eb;
+    --toast-text: #16181c;
+    --toast-accent: #1d4ed8;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 16px 96px;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 1.6rem;
+}
+
+input,
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 입력 영역 */
+
+.add-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.add-title {
+  flex: 1 1 14rem;
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.add-due {
+  padding: 10px 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.add-button {
+  width: 44px;
+  background: var(--accent);
+  color: var(--accent-text);
+  border: 0;
+  border-radius: 8px;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.notice {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  color: var(--danger);
+  background: var(--surface);
+}
+
+/* 보기 전환 */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  padding: 8px 12px;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab[aria-pressed="true"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.tab .count {
+  margin-left: 2px;
+  font-size: 0.85em;
+}
+
+.tab .count::before {
+  content: "(";
+}
+
+.tab .count::after {
+  content: ")";
+}
+
+/* 목록 */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.item:hover {
+  background: var(--hover);
+}
+
+.check {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.title {
+  flex: 1 1 10rem;
+  min-width: 0;
+  padding: 2px 4px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: text;
+}
+
+.title-form {
+  flex: 1 1 10rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.title-edit {
+  width: 100%;
+  padding: 2px 4px;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+}
+
+.item.done .title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.due {
+  flex: none;
+  padding: 2px 6px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.item:hover .due {
+  border-color: var(--border);
+}
+
+.due.empty {
+  opacity: 0;
+}
+
+.item:hover .due.empty,
+.due.empty:focus-visible {
+  opacity: 1;
+}
+
+.due-edit {
+  flex: none;
+  padding: 1px 4px;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.delete {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.delete:hover {
+  color: var(--danger);
+  background: var(--surface);
+}
+
+.empty {
+  margin: 32px 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* 마감일 · 우선순위 */
+
+.item.overdue .due {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.prio-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.prio-dot.high {
+  background: var(--prio-high);
+}
+
+.prio-dot.low {
+  background: var(--prio-low);
+}
+
+.prio {
+  flex: none;
+  /* 좁은 화면에서 줄이 바뀌면 우선순위·마감일·삭제를 오른쪽으로 붙인다 */
+  margin-left: auto;
+  padding: 2px 4px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.prio option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.item:hover .prio,
+.prio:focus-visible {
+  border-color: var(--border);
+}
+
+/* 삭제 실행 취소 */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 12px 10px 16px;
+  background: var(--toast-bg);
+  color: var(--toast-text);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.toast[hidden] {
+  display: none;
+}
+
+.toast-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toast-undo {
+  flex: none;
+  padding: 4px 10px;
+  background: none;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  color: var(--toast-accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toast-undo:focus-visible {
+  outline-color: var(--toast-accent);
+}
+
+/* 하단 기능 */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.actions button {
+  padding: 6px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.actions button:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+.actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* 좁은 화면: 제목이 첫 줄을 차지하고 우선순위·마감일·삭제는 다음 줄 오른쪽에 모인다 */
+@media (max-width: 520px) {
+  .title,
+  .title-form {
+    /* 체크박스(18) + 점(9) + 간격(8 × 2)을 뺀 나머지 */
+    flex-basis: calc(100% - 43px);
+  }
+}
